@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TPACK Framework Explorer — Year 9 History</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f9f8f5; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 760px; margin: 0 auto; }
+  .page-header { margin-bottom: 2rem; }
+  .page-header .tag { display: inline-block; font-size: 12px; background: #eeedfe; color: #534ab7; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .page-header h1 { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .page-header p { font-size: 15px; color: #666; line-height: 1.5; }
+  .intro { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 2rem; padding: 1.25rem; background: #fff; border: 1px solid #e8e6df; border-radius: 10px; }
+  .diagram-section { margin-bottom: 2rem; }
+  .diagram-label { font-size: 13px; font-weight: 600; color: #888; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .grid-bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .node { border: 1.5px solid #e8e6df; border-radius: 12px; padding: 1rem 1.1rem; cursor: pointer; transition: all 0.18s; background: #fff; position: relative; }
+  .node:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .node.selected { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .node-icon { font-size: 24px; margin-bottom: 8px; }
+  .node-abbr { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .node-name { font-size: 13px; font-weight: 500; color: #1a1a1a; }
+  .node-hint { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  .ck { } .ck.selected, .ck:hover { border-color: #1D9E75; } .ck .node-abbr { color: #0f6e56; } .ck.selected { background: #f0fbf6; }
+  .pk { } .pk.selected, .pk:hover { border-color: #378add; } .pk .node-abbr { color: #185fa5; } .pk.selected { background: #f0f7fd; }
+  .tk { } .tk.selected, .tk:hover { border-color: #ba7517; } .tk .node-abbr { color: #854f0b; } .tk.selected { background: #fef8ef; }
+  .tck { } .tck.selected, .tck:hover { border-color: #1D9E75; } .tck .node-abbr { color: #085041; } .tck.selected { background: #f0fbf6; }
+  .tpk { } .tpk.selected, .tpk:hover { border-color: #378add; } .tpk .node-abbr { color: #0c447c; } .tpk.selected { background: #f0f7fd; }
+  .pck { } .pck.selected, .pck:hover { border-color: #ba7517; } .pck .node-abbr { color: #633806; } .pck.selected { background: #fef8ef; }
+  .tpack-node { } .tpack-node.selected, .tpack-node:hover { border-color: #534ab7; } .tpack-node .node-abbr { color: #3c3489; } .tpack-node.selected { background: #f5f4fe; }
+
+  .detail-panel { background: #fff; border: 1.5px solid #e8e6df; border-radius: 14px; padding: 1.75rem; min-height: 180px; transition: border-color 0.2s; }
+  .detail-panel.ck-active { border-color: #1D9E75; }
+  .detail-panel.pk-active { border-color: #378add; }
+  .detail-panel.tk-active { border-color: #ba7517; }
+  .detail-panel.tck-active { border-color: #1D9E75; }
+  .detail-panel.tpk-active { border-color: #378add; }
+  .detail-panel.pck-active { border-color: #ba7517; }
+  .detail-panel.tpack-active { border-color: #534ab7; }
+  .detail-empty { font-size: 14px; color: #aaa; font-style: italic; padding: 1rem 0; }
+  .detail-title { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .detail-body { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 1rem; }
+  .detail-list { list-style: none; padding: 0; }
+  .detail-list li { font-size: 14px; color: #444; line-height: 1.6; padding: 8px 12px 8px 36px; position: relative; border-bottom: 1px solid #f4f2ec; }
+  .detail-list li:last-child { border-bottom: none; }
+  .detail-list li::before { content: '→'; position: absolute; left: 10px; color: #aaa; font-size: 13px; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e8e6df; font-size: 13px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <span class="tag">Year 9 History · Digital Artefact 4</span>
+    <h1>TPACK Framework Explorer</h1>
+    <p>Applied to the WWI Hyperdoc Inquiry Task — see how technology, pedagogy, and content knowledge intersect in practice.</p>
+  </div>
+
+  <div class="intro">
+    The <strong>TPACK framework</strong> (Mishra &amp; Koehler, 2006) describes the knowledge an educator needs to effectively integrate technology into teaching. It identifies three core knowledge types — Content (CK), Pedagogy (PK), and Technology (TK) — and their intersections. Click each domain below to explore what it means in the context of the WWI Hyperdoc artefact.
+  </div>
+
+  <div class="diagram-label">Core knowledge types</div>
+  <div class="grid">
+    <div class="node ck" onclick="show('ck',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-book-2" style="font-size:24px;color:#1D9E75"></i></div>
+      <div class="node-abbr">CK</div>
+      <div class="node-name">Content Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+    <div class="node pk" onclick="show('pk',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-users" style="font-size:24px;color:#378add"></i></div>
+      <div class="node-abbr">PK</div>
+      <div class="node-name">Pedagogical Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+    <div class="node tk" onclick="show('tk',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-cpu" style="font-size:24px;color:#ba7517"></i></div>
+      <div class="node-abbr">TK</div>
+      <div class="node-name">Technological Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+  </div>
+
+  <div class="diagram-label" style="margin-top:1.5rem;">Intersections</div>
+  <div class="grid-bottom">
+    <div class="node tck" onclick="show('tck',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-layers-intersect" style="font-size:24px;color:#085041"></i></div>
+      <div class="node-abbr">TCK</div>
+      <div class="node-name">Technological Content Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+    <div class="node tpk" onclick="show('tpk',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-device-laptop" style="font-size:24px;color:#0c447c"></i></div>
+      <div class="node-abbr">TPK</div>
+      <div class="node-name">Technological Pedagogical Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+    <div class="node pck" onclick="show('pck',this)">
+      <div class="node-icon" aria-hidden="true"><i class="ti ti-school" style="font-size:24px;color:#633806"></i></div>
+      <div class="node-abbr">PCK</div>
+      <div class="node-name">Pedagogical Content Knowledge</div>
+      <div class="node-hint">Click to explore</div>
+    </div>
+  </div>
+
+  <div class="diagram-label" style="margin-top:1.5rem;">The sweet spot</div>
+  <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:1.5rem;">
+    <div class="node tpack-node" onclick="show('tpack',this)">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="node-icon" style="margin:0;" aria-hidden="true"><i class="ti ti-circles-relation" style="font-size:28px;color:#534ab7"></i></div>
+        <div>
+          <div class="node-abbr" style="font-size:14px;">TPACK</div>
+          <div class="node-name" style="font-size:14px;">Technological Pedagogical Content Knowledge — the intersection of all three</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-empty">Select a knowledge domain above to explore how it applies to the WWI Hyperdoc artefact.</div>
+  </div>
+
+  <footer>Artefact 4 of 4 · Portfolio of Digital Artefacts · Year 9 History · Created for secondary history education</footer>
+</div>
+
+<script>
+const data = {
+  ck: {
+    title: "Content Knowledge (CK)",
+    body: "CK refers to the teacher's deep understanding of the subject matter — in this case, World War I history and the Australian Curriculum: History for Year 9.",
+    points: [
+      "The teacher must accurately understand the MAIN causes to design meaningful tasks — errors in content knowledge would produce flawed learning materials.",
+      "Knowledge of key events (assassination of Franz Ferdinand, Battle of the Somme, Treaty of Versailles) is essential for writing reliable primary source tasks in the Apply section.",
+      "Understanding historiographical debates (e.g. 'Was WWI inevitable?') enables the teacher to design higher-order thinking questions in the Create section.",
+      "Familiarity with the Year 9 Australian Curriculum: History depth study on WWI ensures the artefact aligns with mandated learning outcomes."
+    ],
+    cls: 'ck-active'
+  },
+  pk: {
+    title: "Pedagogical Knowledge (PK)",
+    body: "PK is the teacher's knowledge of how to teach effectively — strategies, methods, and understanding of how students learn best.",
+    points: [
+      "The Hyperdoc follows an inquiry-based learning structure (Explore → Explain → Apply → Create), reflecting a constructivist pedagogical approach where students build knowledge progressively.",
+      "Scaffolding is embedded throughout: MEAL paragraph frameworks, sentence starters, and guided note-taking frames support diverse learners including those with lower literacy.",
+      "Using primary sources in the Apply section reflects disciplinary literacy pedagogy — teaching students to 'think like historians' by evaluating evidence critically.",
+      "The metacognitive reflection task in Create helps students consolidate and transfer their learning, a strategy supported by cognitive load theory."
+    ],
+    cls: 'pk-active'
+  },
+  tk: {
+    title: "Technological Knowledge (TK)",
+    body: "TK is the teacher's practical ability to use, adapt, manage, and troubleshoot digital tools and platforms in an educational context.",
+    points: [
+      "The teacher must be able to create and share a digital interactive document — whether hosted on a school platform, Google Sites, or a standalone HTML file — and ensure student access.",
+      "Basic knowledge of hyperlinking to external databases (AWM, BBC Bitesize, online encyclopedias) is required, along with checking that links remain active and accessible.",
+      "The teacher needs to manage student access: sharing settings, public vs. restricted viewing, and troubleshooting browser or device compatibility issues.",
+      "Awareness of digital citizenship, safe internet use, and privacy obligations is required when directing Year 9 students to external websites."
+    ],
+    cls: 'tk-active'
+  },
+  tck: {
+    title: "Technological Content Knowledge (TCK)",
+    body: "TCK is understanding how technology can uniquely represent, communicate, or transform subject-specific content in ways that traditional media cannot.",
+    points: [
+      "Embedding clickable links to the AWM and online encyclopedias allows students to access rich, multimedia historical sources that printed worksheets cannot replicate.",
+      "The digital format allows primary sources and analytical tasks to appear simultaneously on screen — enabling direct, immediate engagement with evidence in a way paper cannot.",
+      "The interactive tabbed structure layers content progressively (Explore → Create), mirroring the way historians build interpretations from evidence — a distinctly historical way of knowing.",
+      "Digital text boxes allow students to draft, revise, and refine historical arguments iteratively — supporting the disciplinary writing practice central to history education."
+    ],
+    cls: 'tck-active'
+  },
+  tpk: {
+    title: "Technological Pedagogical Knowledge (TPK)",
+    body: "TPK is knowing how specific technologies can support and enhance particular pedagogical approaches — understanding which tools work best for which learning strategies.",
+    points: [
+      "The tabbed Hyperdoc structure supports self-paced, differentiated learning — students can work at their own pace, revisit earlier sections, and take breaks between stages.",
+      "Embedding external source links within the inquiry task scaffolds students' research skills without requiring them to independently navigate the open internet.",
+      "The digital format allows the teacher to update tasks in real time — adjusting prompts, adding new sources, or differentiating tasks for specific learners without reprinting materials.",
+      "Student responses typed into the digital fields can be shared with the teacher for low-stakes formative assessment — replacing the logistical burden of paper collection and return."
+    ],
+    cls: 'tpk-active'
+  },
+  pck: {
+    title: "Pedagogical Content Knowledge (PCK)",
+    body: "PCK is knowing the most effective ways to teach specific historical content — understanding students' common misconceptions and which strategies work best for this subject area.",
+    points: [
+      "Teachers must anticipate that students commonly reduce WWI to a single cause (the assassination), so the MAIN causes task explicitly structures thinking around multiple contributing factors.",
+      "Using primary sources in the Apply section reflects established history pedagogy — but PCK means knowing how to scaffold source analysis appropriately for Year 9 students (e.g. providing the source, a context note, and structured questions).",
+      "The MEAL essay planning framework is a widely used strategy in secondary history for teaching argumentative writing — PCK means knowing to use this rather than an open-ended 'write an essay' prompt.",
+      "Designing a debatable central question ('Was WWI inevitable?') reflects PCK awareness that historical inquiry tasks produce deeper engagement and more sophisticated thinking than factual recall tasks."
+    ],
+    cls: 'pck-active'
+  },
+  tpack: {
+    title: "TPACK — The intersection of all three knowledge types",
+    body: "TPACK represents the sweet spot where technology, pedagogy, and content knowledge work together seamlessly. It is what enables a teacher to design experiences that are only possible — and only meaningful — with technology.",
+    points: [
+      "The WWI Hyperdoc achieves TPACK by using an interactive digital tool (TK) to deliver an inquiry-based history pedagogy (PK) applied to accurate, curriculum-aligned WWI content (CK).",
+      "In SAMR terms, this artefact reaches Redefinition: it enables a new type of learning task — a dynamic, self-paced, source-linked inquiry — that is simply inconceivable with print materials alone.",
+      "In the PICRAT model, this artefact operates at the Interactive and Creative levels: students actively construct knowledge, and the technology is transforming — not just replacing — the learning experience.",
+      "A teacher with strong TPACK for this artefact can leverage the digital format to personalise feedback, embed multimodal historical sources, and facilitate student-led inquiry in ways no single printed resource could achieve."
+    ],
+    cls: 'tpack-active'
+  }
+};
+
+function show(key, el) {
+  document.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+  el.classList.add('selected');
+  const d = data[key];
+  const pts = d.points.map(p => `<li>${p}</li>`).join('');
+  const panel = document.getElementById('detail-panel');
+  panel.className = 'detail-panel ' + d.cls;
+  panel.innerHTML = `<div class="detail-title">${d.title}</div><div class="detail-body">${d.body}</div><ul class="detail-list">${pts}</ul>`;
+}
+</script>
+</body>
+</html>

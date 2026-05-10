@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WWI Interactive Timeline — Year 9 History</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f9f8f5; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 720px; margin: 0 auto; }
+  .page-header { margin-bottom: 2.5rem; }
+  .page-header .tag { display: inline-block; font-size: 12px; background: #e6f1fb; color: #185fa5; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .page-header h1 { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .page-header p { font-size: 15px; color: #666; line-height: 1.5; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filter-row button { font-size: 13px; padding: 6px 16px; border-radius: 999px; border: 1px solid #ddd; background: #fff; color: #555; cursor: pointer; transition: all 0.15s; }
+  .filter-row button:hover { border-color: #aaa; }
+  .filter-row button.active { background: #e6f1fb; color: #185fa5; border-color: #b5d4f4; font-weight: 500; }
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: #e5e3dc; border-radius: 2px; }
+  .year-label { font-size: 12px; font-weight: 600; color: #999; letter-spacing: 0.08em; margin-bottom: 1rem; margin-top: 1.5rem; text-transform: uppercase; }
+  .year-label:first-child { margin-top: 0; }
+  .event { position: relative; margin-bottom: 1.25rem; cursor: pointer; }
+  .event::before { content: ''; position: absolute; left: -29px; top: 14px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ccc; background: #f9f8f5; transition: all 0.2s; z-index: 1; }
+  .event:hover::before { border-color: #378add; background: #e6f1fb; }
+  .event.open::before { border-color: #185fa5; background: #185fa5; }
+  .event.hidden { display: none; }
+  .card { background: #fff; border: 1px solid #e8e6df; border-radius: 12px; padding: 1rem 1.25rem; transition: border-color 0.15s, box-shadow 0.15s; }
+  .event:hover .card { border-color: #b5d4f4; box-shadow: 0 2px 8px rgba(55,138,221,0.08); }
+  .event.open .card { border-color: #185fa5; }
+  .card-date { font-size: 12px; color: #999; margin-bottom: 4px; }
+  .card-title { font-size: 15px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 500; }
+  .badge-cause { background: #faeeda; color: #854f0b; }
+  .badge-battle { background: #fcebeb; color: #a32d2d; }
+  .badge-politics { background: #e6f1fb; color: #185fa5; }
+  .badge-outcome { background: #eaf3de; color: #3b6d11; }
+  .card-detail { font-size: 14px; color: #555; line-height: 1.7; margin-top: 12px; padding-top: 12px; border-top: 1px solid #f0ede6; display: none; }
+  .event.open .card-detail { display: block; }
+  .hint { font-size: 13px; color: #aaa; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e8e6df; font-size: 13px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <span class="tag">Year 9 History · Digital Artefact 1</span>
+    <h1>World War I — Key Events Timeline</h1>
+    <p>An interactive timeline of major WWI events. Click any event card to expand it and read the full historical detail. Use the filters to focus on a specific category.</p>
+  </div>
+
+  <div class="filter-row">
+    <button class="active" onclick="filter('all',this)">All events</button>
+    <button onclick="filter('cause',this)">Causes</button>
+    <button onclick="filter('battle',this)">Battles</button>
+    <button onclick="filter('politics',this)">Politics</button>
+    <button onclick="filter('outcome',this)">Outcomes</button>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <div class="year-label">1914</div>
+
+    <div class="event" data-cat="cause" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">28 June 1914</div>
+        <div class="card-title">Assassination of Archduke Franz Ferdinand <span class="badge badge-cause">Cause</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">Archduke Franz Ferdinand, heir to the Austro-Hungarian throne, was assassinated in Sarajevo by Gavrilo Princip, a Bosnian-Serb nationalist. This act triggered a chain of diplomatic crises and alliance obligations that rapidly escalated into a world war. Students should consider how this single event exposed deeper tensions — nationalism, imperialism, and the alliance system — that had been building for decades.</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="politics" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">28 July 1914</div>
+        <div class="card-title">Austria-Hungary declares war on Serbia <span class="badge badge-politics">Politics</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">After Serbia rejected key terms of the Austro-Hungarian ultimatum, Austria-Hungary formally declared war. Russia began mobilising in support of Serbia, triggering Germany's declaration of war on Russia and activating the alliance system across Europe within days. This demonstrates how the alliance system turned a regional dispute into a continental war.</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="battle" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">Aug–Sep 1914</div>
+        <div class="card-title">The Western Front established <span class="badge badge-battle">Battle</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">Germany's Schlieffen Plan — a rapid invasion of France through Belgium — was halted at the Battle of the Marne. Both sides dug in, creating a 700 km network of trenches stretching from the English Channel to Switzerland. This trench system would define the brutal, static nature of war on the Western Front for the next four years.</div>
+      </div>
+    </div>
+
+    <div class="year-label">1915–1916</div>
+
+    <div class="event" data-cat="battle" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">25 April 1915</div>
+        <div class="card-title">ANZAC Landing at Gallipoli <span class="badge badge-battle">Battle</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">Australian and New Zealand troops landed at Gallipoli, Turkey, as part of the Allied campaign to open a sea route to Russia and knock the Ottoman Empire out of the war. The campaign failed, but the courage and sacrifice of ANZAC forces became a defining moment of national identity for Australia and New Zealand. The Gallipoli campaign is a key topic in the Australian secondary history curriculum.</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="battle" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">Jul–Nov 1916</div>
+        <div class="card-title">Battle of the Somme <span class="badge badge-battle">Battle</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">One of the bloodiest battles in human history, the Battle of the Somme resulted in over one million casualties. On the first day alone (1 July), British forces suffered nearly 57,000 casualties. The battle introduced the tank to warfare and demonstrated the catastrophic human cost of attritional warfare. It remains a powerful case study in the futility and tragedy of WWI.</div>
+      </div>
+    </div>
+
+    <div class="year-label">1917–1918</div>
+
+    <div class="event" data-cat="politics" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">April 1917</div>
+        <div class="card-title">United States enters the war <span class="badge badge-politics">Politics</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">Following Germany's resumption of unrestricted submarine warfare and the revelation of the Zimmermann Telegram (Germany's secret proposal to Mexico), the United States declared war on Germany. US entry provided the Allies with fresh troops, industrial resources, and boosted morale at a critical moment, helping tip the balance of the war.</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="outcome" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">11 November 1918</div>
+        <div class="card-title">Armistice signed — war ends <span class="badge badge-outcome">Outcome</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">At 11 am on 11 November 1918, the Armistice came into effect, ending fighting on the Western Front. Germany had agreed to harsh terms including withdrawal of troops and surrender of military equipment. The human cost was staggering: approximately 17 million dead and 20 million wounded. The end of the war set the stage for the Paris Peace Conference and the controversial Treaty of Versailles.</div>
+      </div>
+    </div>
+
+    <div class="event" data-cat="outcome" onclick="toggle(this)">
+      <div class="card">
+        <div class="card-date">28 June 1919</div>
+        <div class="card-title">Treaty of Versailles signed <span class="badge badge-outcome">Outcome</span></div>
+        <div class="hint"><i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand</div>
+        <div class="card-detail">The Treaty of Versailles officially ended WWI and imposed severe penalties on Germany: the "war guilt clause" (Article 231), reparations of £6.6 billion, territorial losses, and military restrictions. Many historians argue the treaty's harsh terms created the economic and political conditions that contributed to the rise of Adolf Hitler and WWII. This is a critical area of historical debate for secondary students.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Artefact 1 of 4 · Portfolio of Digital Artefacts · Year 9 History · Created for secondary history education</footer>
+</div>
+
+<script>
+  function toggle(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.event').forEach(e => {
+      e.classList.remove('open');
+      e.querySelector('.hint').innerHTML = '<i class="ti ti-chevron-down" style="font-size:14px"></i> Click to expand';
+    });
+    if (!wasOpen) {
+      el.classList.add('open');
+      el.querySelector('.hint').innerHTML = '<i class="ti ti-chevron-up" style="font-size:14px"></i> Click to collapse';
+    }
+  }
+  function filter(cat, btn) {
+    document.querySelectorAll('.filter-row button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.event').forEach(el => {
+      if (cat === 'all' || el.dataset.cat === cat) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('open');
+      }
+    });
+  }
+</script>
+</body>
+</html>

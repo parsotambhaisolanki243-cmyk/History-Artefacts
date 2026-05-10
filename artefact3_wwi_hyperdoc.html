@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WWI Hyperdoc Inquiry Task — Year 9 History</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f9f8f5; color: #1a1a1a; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 760px; margin: 0 auto; }
+  .page-header { margin-bottom: 2rem; }
+  .page-header .tag { display: inline-block; font-size: 12px; background: #eaf3de; color: #3b6d11; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .page-header h1 { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .page-header p { font-size: 15px; color: #666; line-height: 1.5; }
+  .meta-row { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #888; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e8e6df; }
+  .meta-row span { display: flex; align-items: center; gap: 5px; }
+  .tab-nav { display: flex; gap: 0; margin-bottom: 0; overflow: hidden; border-radius: 12px 12px 0 0; border: 1px solid #e8e6df; border-bottom: none; }
+  .tab-btn { flex: 1; padding: 12px 8px; font-size: 13px; font-weight: 500; border: none; background: #f4f2ec; color: #888; cursor: pointer; transition: all 0.15s; border-right: 1px solid #e8e6df; text-align: center; }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn:hover { background: #ede9e0; color: #555; }
+  .tab-btn.active { background: #fff; color: #1a1a1a; }
+  .tab-content { background: #fff; border: 1px solid #e8e6df; border-radius: 0 0 14px 14px; padding: 2rem; display: none; }
+  .tab-content.active { display: block; }
+  .section-title { font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .section-sub { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #f0ede6; }
+  .section-sub em { color: #185fa5; font-style: italic; }
+  .card { background: #f9f8f5; border: 1px solid #e8e6df; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
+  .card h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .card p, .card li { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 6px; }
+  .card ul { padding-left: 1.25rem; margin: 6px 0; }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 999px; font-weight: 500; margin-bottom: 10px; }
+  .badge-explore { background: #e6f1fb; color: #185fa5; }
+  .badge-explain { background: #faeeda; color: #854f0b; }
+  .badge-apply { background: #eaf3de; color: #3b6d11; }
+  .badge-create { background: #fcebeb; color: #a32d2d; }
+  .ext-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #185fa5; text-decoration: none; padding: 7px 13px; border: 1px solid #b5d4f4; border-radius: 8px; margin: 4px 4px 4px 0; transition: background 0.15s; background: #fff; }
+  .ext-link:hover { background: #e6f1fb; }
+  .task-row { display: flex; gap: 12px; padding: 12px; background: #fff; border: 1px solid #e8e6df; border-radius: 8px; margin-bottom: 8px; align-items: flex-start; }
+  .task-num { width: 26px; height: 26px; border-radius: 50%; background: #185fa5; color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .task-row p { font-size: 14px; color: #333; margin: 0; line-height: 1.5; }
+  .field-label { font-size: 13px; font-weight: 600; color: #444; margin-top: 14px; margin-bottom: 5px; }
+  textarea { width: 100%; font-size: 14px; padding: 10px 12px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #1a1a1a; resize: vertical; min-height: 80px; font-family: inherit; line-height: 1.6; transition: border-color 0.15s; }
+  textarea:focus { outline: none; border-color: #378add; box-shadow: 0 0 0 3px rgba(55,138,221,0.1); }
+  .source-quote { font-style: italic; border-left: 3px solid #ddd; padding: 10px 14px; color: #333; background: #fff; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: 14px; line-height: 1.6; }
+  .tab-footer { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #f0ede6; }
+  .btn { padding: 10px 22px; font-size: 14px; font-weight: 500; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #333; cursor: pointer; transition: all 0.15s; }
+  .btn:hover { background: #f4f2ec; }
+  .btn.primary { background: #185fa5; color: #fff; border-color: #185fa5; }
+  .btn.primary:hover { background: #0c447c; }
+  .btn.ghost { background: transparent; color: #888; border-color: transparent; }
+  .btn.ghost:hover { color: #333; }
+  footer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e8e6df; font-size: 13px; color: #aaa; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <span class="tag">Year 9 History · Digital Artefact 3</span>
+    <h1>WWI Inquiry Hyperdoc</h1>
+    <p>A four-stage structured inquiry task exploring the causes, events, and significance of World War I.</p>
+  </div>
+  <div class="meta-row">
+    <span><i class="ti ti-users" style="font-size:15px" aria-hidden="true"></i> Year 9 students</span>
+    <span><i class="ti ti-clock" style="font-size:15px" aria-hidden="true"></i> Estimated 60–90 minutes</span>
+    <span><i class="ti ti-book" style="font-size:15px" aria-hidden="true"></i> Australian Curriculum: History</span>
+  </div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('explore',this)">1. Explore</button>
+    <button class="tab-btn" onclick="showTab('explain',this)">2. Explain</button>
+    <button class="tab-btn" onclick="showTab('apply',this)">3. Apply</button>
+    <button class="tab-btn" onclick="showTab('create',this)">4. Create</button>
+  </div>
+
+  <!-- EXPLORE -->
+  <div id="tab-explore" class="tab-content active">
+    <div class="section-title">Explore — What do you already know?</div>
+    <div class="section-sub">Begin by activating prior knowledge and exploring background information. You are investigating the central question: <em>"Why did World War I happen, and was it inevitable?"</em></div>
+
+    <div class="card">
+      <span class="badge badge-explore">Prior knowledge</span>
+      <h3>Before you begin</h3>
+      <p>In the box below, jot down 3–5 things you already know about WWI. Do not research yet — this is just what you recall right now.</p>
+      <textarea placeholder="e.g. WWI started in 1914, it involved trenches, the ANZACs fought at Gallipoli..."></textarea>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-explore">Background reading</span>
+      <h3>Explore these sources</h3>
+      <p>Click through the sources below and read for 10–15 minutes. As you read, look for: <em>Who were the key countries involved? What tensions existed before 1914?</em></p>
+      <a class="ext-link" href="https://www.awm.gov.au/articles/encyclopedia/ww1" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> Australian War Memorial — WWI Overview</a>
+      <a class="ext-link" href="https://www.bbc.co.uk/bitesize/guides/z8ssg82/revision/1" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> BBC Bitesize — Causes of WWI</a>
+      <a class="ext-link" href="https://encyclopedia.1914-1918-online.net" target="_blank"><i class="ti ti-external-link" style="font-size:14px" aria-hidden="true"></i> International Encyclopedia of WWI</a>
+    </div>
+
+    <div class="tab-footer">
+      <span></span>
+      <button class="btn primary" onclick="showTab('explain', document.querySelectorAll('.tab-btn')[1])">Next: Explain →</button>
+    </div>
+  </div>
+
+  <!-- EXPLAIN -->
+  <div id="tab-explain" class="tab-content">
+    <div class="section-title">Explain — Understanding the causes</div>
+    <div class="section-sub">Historians use the acronym <strong>MAIN</strong> to describe the four long-term causes of WWI: Militarism, Alliance system, Imperialism, and Nationalism. Work through the tasks below.</div>
+
+    <div class="card">
+      <span class="badge badge-explain">Guided notes</span>
+      <h3>The MAIN causes — in your own words</h3>
+      <p>For each cause, write 1–2 sentences explaining what it means and how it contributed to the outbreak of war.</p>
+      <div class="field-label">Militarism</div>
+      <textarea placeholder="Militarism means the build-up of military forces and glorification of military power..."></textarea>
+      <div class="field-label">Alliance system</div>
+      <textarea placeholder="The alliance system meant European nations were bound by treaties to defend each other..."></textarea>
+      <div class="field-label">Imperialism</div>
+      <textarea placeholder="Imperialism contributed to tension because competing empires clashed over colonies and resources..."></textarea>
+      <div class="field-label">Nationalism</div>
+      <textarea placeholder="Nationalism was a cause because groups seeking independence or unification created instability..."></textarea>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-explain">Analysis question</span>
+      <h3>Which cause was most significant?</h3>
+      <p>In your view, which of the MAIN causes was the most important in triggering WWI? Justify your answer with at least one historical example.</p>
+      <textarea style="min-height:100px;" placeholder="I believe the most significant cause was... because... For example..."></textarea>
+    </div>
+
+    <div class="tab-footer">
+      <button class="btn ghost" onclick="showTab('explore', document.querySelectorAll('.tab-btn')[0])">← Back</button>
+      <button class="btn primary" onclick="showTab('apply', document.querySelectorAll('.tab-btn')[2])">Next: Apply →</button>
+    </div>
+  </div>
+
+  <!-- APPLY -->
+  <div id="tab-apply" class="tab-content">
+    <div class="section-title">Apply — Working with primary sources</div>
+    <div class="section-sub">Historians construct knowledge by critically analysing primary sources. Below are two sources from 1914. Read each one carefully and complete the analytical tasks.</div>
+
+    <div class="card">
+      <span class="badge badge-apply">Primary Source A</span>
+      <h3>Kaiser Wilhelm II of Germany — Telegram to Austria-Hungary, July 1914</h3>
+      <div class="source-quote">"Austria-Hungary must judge what is to be done to clear this up; whatever decision is made, it can count with certainty upon it that Germany will stand behind her as an ally."</div>
+      <div class="task-row">
+        <div class="task-num">1</div>
+        <p>What is Kaiser Wilhelm II promising in this message? What does this reveal about the alliance system at this point in 1914?</p>
+      </div>
+      <textarea placeholder="Wilhelm is promising unconditional support, which reveals..."></textarea>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-apply">Primary Source B</span>
+      <h3>British Foreign Secretary Sir Edward Grey — 3 August 1914</h3>
+      <div class="source-quote">"The lamps are going out all over Europe; we shall not see them lit again in our lifetime."</div>
+      <div class="task-row">
+        <div class="task-num">2</div>
+        <p>What do you think Grey meant by this metaphor? What does it suggest about how political leaders felt as war approached?</p>
+      </div>
+      <textarea placeholder="Grey's metaphor of 'lamps going out' suggests..."></textarea>
+      <div class="task-row" style="margin-top:10px;">
+        <div class="task-num">3</div>
+        <p>What are the limitations of using this quote as historical evidence? Consider: who said it, when, and for what possible purpose?</p>
+      </div>
+      <textarea placeholder="A limitation of this source is that Grey was a senior British official, so..."></textarea>
+    </div>
+
+    <div class="tab-footer">
+      <button class="btn ghost" onclick="showTab('explain', document.querySelectorAll('.tab-btn')[1])">← Back</button>
+      <button class="btn primary" onclick="showTab('create', document.querySelectorAll('.tab-btn')[3])">Next: Create →</button>
+    </div>
+  </div>
+
+  <!-- CREATE -->
+  <div id="tab-create" class="tab-content">
+    <div class="section-title">Create — Your own historical argument</div>
+    <div class="section-sub">Synthesise everything you have explored, explained, and applied into your own historical argument. Use the MEAL paragraph structure: <em>Main point → Evidence → Analysis → Link back to question.</em></div>
+
+    <div class="card">
+      <span class="badge badge-create">Extended response plan</span>
+      <h3>Essay plan: Was WWI inevitable?</h3>
+      <p>Plan a 3-paragraph essay response to: <em>"Was World War I inevitable? Discuss with reference to the causes of the war."</em></p>
+
+      <div class="field-label">Introduction — State your argument clearly</div>
+      <textarea placeholder="World War I was / was not inevitable because..."></textarea>
+
+      <div class="field-label">Body Paragraph 1 — First supporting point (MEAL)</div>
+      <textarea style="min-height:110px;" placeholder="Main point: ...&#10;Evidence: ...&#10;Analysis: ...&#10;Link: ..."></textarea>
+
+      <div class="field-label">Body Paragraph 2 — Counterargument or second supporting point (MEAL)</div>
+      <textarea style="min-height:110px;" placeholder="Main point: ...&#10;Evidence: ...&#10;Analysis: ...&#10;Link: ..."></textarea>
+
+      <div class="field-label">Conclusion — Restate your argument with synthesis</div>
+      <textarea placeholder="In conclusion, the evidence suggests that..."></textarea>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-create">Reflection</span>
+      <h3>Looking back</h3>
+      <p>Return to your prior knowledge notes from the Explore tab. What has changed or deepened in your understanding of WWI?</p>
+      <textarea placeholder="Before this task I thought... Now I understand that... The most surprising thing I learned was..."></textarea>
+    </div>
+
+    <div class="tab-footer">
+      <button class="btn ghost" onclick="showTab('apply', document.querySelectorAll('.tab-btn')[2])">← Back</button>
+      <span style="font-size:13px;color:#888;align-self:center;">Task complete — well done!</span>
+    </div>
+  </div>
+
+  <footer>Artefact 3 of 4 · Portfolio of Digital Artefacts · Year 9 History · Created for secondary history education</footer>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
